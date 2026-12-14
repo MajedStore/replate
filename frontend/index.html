@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Replate — Gıda Kurtarma ve Paylaşım Ağı</title>
+  <meta name="description" content="Replate — Gıda Kurtarma ve Paylaşım Ağı. Her lokmaya ikinci bir şans.">
+  <meta name="theme-color" content="#037D2E">
+  <link rel="icon" type="image/svg+xml" href="assets/replate-logo.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ======================= ENTRY SCREEN ======================= -->
+  <section class="entry hidden" id="entry">
+    <div class="entry-inner">
+      <div class="brand entry-brand">
+        <img class="brand-logo" src="assets/replate-logo.svg" alt="Replate logosu" width="46" height="48">
+        <div>
+          <div class="brand-name">Replate</div>
+          <div class="brand-sub">Gıda Kurtarma ve Paylaşım Ağı</div>
+        </div>
+      </div>
+      <p class="entry-slogan">Her lokmaya ikinci bir şans.</p>
+      <h1>Fazla gıdayı israf etmeden ihtiyaç sahiplerine ulaştırın.</h1>
+      <p class="muted entry-text">Devam etmek için kullanmak istediğiniz paneli seçin. Bu bir demo uygulamasıdır; şifre veya kayıt gerekmez, panel içinde örnek bir kurum seçmeniz yeterlidir.</p>
+      <div class="notice hidden" id="entryNotice"><span data-icon="alert"></span><p id="entryNoticeText"></p></div>
+      <div class="entry-cards">
+        <a class="entry-card" href="#bagisci/anasayfa">
+          <span class="entry-icon" data-icon="store"></span>
+          <strong>Bağışçı Paneli</strong>
+          <span class="muted">Restoran, market ve fırınlar için. Fazla gıdanızı paylaşın, gelen talepleri dağıtın.</span>
+          <span class="muted small" id="entryDonor"></span>
+          <span class="btn btn-primary">Bağışçı olarak devam et</span>
+        </a>
+        <a class="entry-card" href="#talep/gidalar">
+          <span class="entry-icon blue" data-icon="heart"></span>
+          <strong>Talep Sahibi Paneli</strong>
+          <span class="muted">Dernekler, gıda bankaları ve bireyler için. Mevcut gıdaları görün, ihtiyacınız kadarını talep edin.</span>
+          <span class="muted small" id="entryReceiver"></span>
+          <span class="btn btn-primary">Talep sahibi olarak devam et</span>
+        </a>
+      </div>
+      <a class="entry-lab" href="#veri/yapilar"><span data-icon="layers"></span>Veri Yapıları (ders bölümü)</a>
+    </div>
+  </section>
+
+  <!-- ======================= PANEL SHELL ======================= -->
+  <div class="shell hidden" id="shell">
+    <header class="topbar">
+      <a class="brand" href="#" title="Giriş ekranı">
+        <img class="brand-logo" src="assets/replate-logo.svg" alt="" width="33" height="34">
+        <span class="brand-name">Replate</span>
+      </a>
+      <span class="role-pill" id="roleLabel"></span>
+      <div class="topbar-right">
+        <label class="identity" id="identityBox">
+          <span data-icon="user"></span>
+          <select id="identitySelect" aria-label="Demo kimliği"></select>
+        </label>
+        <button class="btn btn-secondary btn-sm hidden" id="resetButton"><span data-icon="reset"></span>Demo Verisini Sıfırla</button>
+        <a class="btn btn-secondary btn-sm" href="#"><span data-icon="swap"></span>Panel Değiştir</a>
+      </div>
+    </header>
+    <nav class="tabs" id="tabs"></nav>
+
+    <main class="content">
+      <div class="page-head">
+        <h2 id="pageTitle"></h2>
+        <p class="muted" id="pageSubtitle"></p>
+      </div>
+      <div class="notice hidden" id="noDataNote"><span data-icon="alert"></span><p id="noDataText"></p></div>
+
+      <!-- ======================= DONOR: HOME ======================= -->
+      <section class="page" id="page-donor-home">
+        <div class="stats" id="donorStats"></div>
+        <div class="actions-row">
+          <a class="btn btn-primary" href="#bagisci/ekle"><span data-icon="plus"></span>Bağış Ekle</a>
+          <a class="btn btn-secondary" href="#bagisci/dagitimlarim"><span data-icon="truck"></span>Dağıtımı Başlat</a>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h3>Dağıtım sırasındaki bağışlarınız</h3><span class="muted small">Son tüketim zamanı en yakın olan önce</span></div>
+            <div id="donorUpcoming"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Son dağıtımlarınız</h3><a href="#bagisci/dagitimlarim" class="link">Tümü</a></div>
+            <div id="donorRecent"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================= DONOR: ADD / EDIT ======================= -->
+      <!-- ======================= DONOR: MY DONATIONS ======================= -->
+      <section class="page" id="page-donor-donations">
+        <div class="toolbar">
+          <form class="search" id="donationSearchForm">
+            <span data-icon="search"></span>
+            <input type="search" id="donationSearch" placeholder="Bağışlarınızda arayın…" maxlength="60">
+          </form>
+          <select id="statusFilter" aria-label="Durum">
+            <option value="">Tüm durumlar</option>
+            <option value="Available">Dağıtıma Hazır</option>
+            <option value="Partial">Kısmen Dağıtıldı</option>
+            <option value="Distributed">Tamamen Dağıtıldı</option>
+            <option value="Expired">Süresi Doldu</option>
+          </select>
+          <div class="spacer"></div>
+          <button class="btn btn-secondary" id="undoButton" title="Son bağış ekleme, düzenleme veya silme işleminizi geri alır"><span data-icon="undo"></span>Son İşlemi Geri Al</button>
+          <a class="btn btn-primary" href="#bagisci/ekle"><span data-icon="plus"></span>Bağış Ekle</a>
+        </div>
+        <p class="muted small" id="donationNote"></p>
+        <div class="donation-grid" id="donationGrid"></div>
+      </section>
+
+      <!-- ======================= DONOR: INCOMING REQUESTS ======================= -->
+      <section class="page" id="page-donor-requests">
+        <div class="card">
+          <div class="card-head">
+            <h3>Bağışlarınız için gelen talepler <span class="pill" id="openRequestCount">0</span></h3>
+            <a class="btn btn-primary btn-sm" href="#bagisci/dagitimlarim"><span data-icon="truck"></span>Dağıtıma Git</a>
+          </div>
+          <p class="muted small card-note">Talepler geliş sırasına göre değerlendirilir; sıra elle değiştirilemez. Dağıtımı başlattığınızda önce son tüketim zamanı en yakın bağışınız ele alınır. Bireysel talep sahiplerinin adı gizlenir.</p>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Talep edilen gıda</th><th class="num">Miktar</th><th>Talep sahibi</th><th>Talep zamanı</th><th>Sıra</th><th>Durum</th></tr></thead>
+              <tbody id="openRequestTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================= DONOR: MY DISTRIBUTIONS ======================= -->
+      <section class="page" id="page-donor-distributions">
+        <div class="card dist-header">
+          <div>
+            <h3>Bağışlarınızı dağıtın</h3>
+            <p class="muted" id="donorDistInfo"></p>
+          </div>
+          <button class="btn btn-primary btn-lg" id="donorDistributeButton"><span data-icon="play"></span>Dağıtımı Başlat</button>
+        </div>
+        <div class="card hidden" id="donorResultCard">
+          <div class="card-head"><h3>Dağıtım sonucu</h3><span class="muted small" id="donorResultSummary"></span></div>
+          <ul class="explanations" id="donorResultList"></ul>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Dağıtım kayıtlarınız</h3><span class="muted small">Teslimat, talep sahibi teslim aldığını onaylayınca tamamlanır</span></div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Gıda</th><th>Talep sahibi</th><th class="num">Porsiyon</th><th class="num">Mesafe</th><th>Rota</th><th>Durum</th><th></th></tr></thead>
+              <tbody id="donorDistTable"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card hidden" id="routeCard">
+          <div class="card-head"><h3 id="routeTitle"></h3><span class="muted small" id="routeSummary"></span></div>
+          <div class="network-canvas"><svg id="routeSvg" viewBox="0 0 1100 620" role="img" aria-label="Teslimat rotası"></svg></div>
+          <p class="muted small">Yeşil çizgi, bağışçıdan talep sahibine hesaplanan en kısa teslimat rotasıdır.</p>
+        </div>
+      </section>
+
+      <!-- ======================= RECEIVER: AVAILABLE FOOD ======================= -->
+      <section class="page" id="page-recv-foods">
+        <div class="notice hidden" id="recvLostNote">
+          <span data-icon="alert"></span>
+          <p id="recvLostText"></p>
+          <button class="icon-btn" id="lostDismiss" aria-label="Kapat"><span data-icon="x"></span></button>
+        </div>
+        <div class="notice info hidden" id="recvIncomingNote">
+          <span data-icon="truck"></span>
+          <p id="recvIncomingText"></p>
+          <a class="btn btn-secondary btn-sm" href="#talep/teslimatlarim">Teslimatlarım</a>
+        </div>
+        <p class="muted small" id="foodNote"></p>
+        <div class="donation-grid" id="foodGrid"></div>
+      </section>
+
+      <!-- ======================= RECEIVER: MY REQUESTS ======================= -->
+      <section class="page" id="page-recv-requests">
+        <div class="request-list" id="recvRequestList"></div>
+      </section>
+
+      <!-- ======================= RECEIVER: MY DELIVERIES ======================= -->
+      <section class="page" id="page-recv-deliveries">
+        <div class="card">
+          <div class="card-head"><h3>Teslimatlarınız</h3><span class="muted small">Gıda size ulaştığında "Teslim Aldım" düğmesine basın</span></div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Gıda</th><th>Bağışçı</th><th class="num">Porsiyon</th><th class="num">Mesafe</th><th>Rota</th><th>Durum</th><th></th></tr></thead>
+              <tbody id="recvDeliveryTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================= LAB: DATA STRUCTURES ======================= -->
+      <section class="page" id="page-lab-structures">
+        <div class="notice hidden" id="noticeBox">
+          <span data-icon="alert"></span>
+          <p id="noticeText"></p>
+          <button class="icon-btn" id="noticeClose" aria-label="Kapat"><span data-icon="x"></span></button>
+        </div>
+        <p class="muted intro">Bu bölümdeki tüm içerik, C++ sunucusundaki gerçek veri yapılarının o anki durumudur. Panellerde bir bağış ekleyin, talep oluşturun veya dağıtımı başlatın; yapıların nasıl değiştiğini burada görün.</p>
+        <div id="structureSections"></div>
+      </section>
+
+      <!-- ======================= LAB: NETWORK ======================= -->
+      <section class="page" id="page-lab-network">
+        <div class="network-layout">
+          <div class="card network-card">
+            <div class="card-head">
+              <h3>Ulaşım ağı (graf)</h3>
+              <div class="legend" id="legend"></div>
+            </div>
+            <div class="network-canvas"><svg id="networkSvg" viewBox="0 0 1100 620" role="img" aria-label="Ulaşım ağı grafı"></svg></div>
+            <p class="muted small">Konuma tıklayarak başlangıç ve varış seçebilir, bir yola tıklayarak düzenleyebilirsiniz. Kurgusal bir şehir ağıdır; gerçek navigasyon değildir.</p>
+          </div>
+          <div class="network-side">
+            <div class="card">
+              <div class="card-head"><h3>En Kısa Yol (Dijkstra)</h3></div>
+              <form id="routeForm" class="form">
+                <label>Başlangıç<select name="from" class="location-select" id="routeFrom"></select></label>
+                <label>Varış<select name="to" class="location-select" id="routeTo"></select></label>
+                <button class="btn btn-primary btn-block" type="submit"><span data-icon="route"></span>En Kısa Yolu Hesapla</button>
+              </form>
+              <div id="routeResult"></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>Yol Yönetimi</h3></div>
+              <form id="edgeForm" class="form">
+                <div class="form-row">
+                  <label>Konum A<select name="from" class="location-select" id="edgeFrom"></select></label>
+                  <label>Konum B<select name="to" class="location-select" id="edgeTo"></select></label>
+                </div>
+                <label>Mesafe (metre)<input name="distance" type="number" min="1" max="100000" value="1000"></label>
+                <div class="form-row">
+                  <button class="btn btn-primary" type="submit"><span data-icon="plus"></span>Ekle / Güncelle</button>
+                  <button class="btn btn-danger-soft" type="button" id="removeEdgeButton"><span data-icon="trash"></span>Yolu Kaldır</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================= LAB: SYSTEM-WIDE DISTRIBUTION ======================= -->
+      <section class="page" id="page-lab-distribution">
+        <div class="dist-header card">
+          <div>
+            <h3>Sistem geneli dağıtım</h3>
+            <p class="muted">Tüm bağışçıların bağışları birlikte dağıtılır. Öncelikli kuyruktan son tüketim zamanı en yakın bağış alınır, FIFO kuyruğundaki talepler sırayla denenir; yalnızca o bağışı talep edenler değerlendirilir, soğuk saklama ve teslim süresi uygunsa Dijkstra ile en kısa rota hesaplanır.</p>
+          </div>
+          <button class="btn btn-primary btn-lg" id="distributeButton"><span data-icon="play"></span>Tüm Bağışları Dağıt</button>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h3>Öncelikli kuyruk</h3><span class="muted small">Son tüketim zamanına göre</span></div>
+            <div id="pendingDonations"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Talep kuyruğu</h3><span class="muted small">Geliş sırasına göre</span></div>
+            <div id="pendingRequests"></div>
+          </div>
+        </div>
+        <div class="card hidden" id="resultCard">
+          <div class="card-head"><h3>Dağıtım sonucu</h3><span class="muted small" id="resultSummary"></span></div>
+          <div id="flowDiagram" class="flow"></div>
+          <ul class="explanations" id="resultList"></ul>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Tüm dağıtım kayıtları</h3><span class="muted small">Atanan gıda ile teslim edilen gıda ayrı gösterilir</span></div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>No</th><th>Bağışçı</th><th>Gıda</th><th>Alıcı</th><th class="num">Porsiyon</th><th class="num">Mesafe</th><th>Rota</th><th>Durum</th></tr></thead>
+              <tbody id="distributionTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Donation dialog (add and edit) -->
+  <div class="modal-backdrop hidden" id="donationModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="donationFormTitle">
+      <div class="modal-head">
+        <div>
+          <h3 id="donationFormTitle">Yeni Bağış</h3>
+          <p class="muted small">Bağış bilgilerini girin</p>
+        </div>
+        <button class="icon-btn" data-close aria-label="Kapat"><span data-icon="x"></span></button>
+      </div>
+      <p class="identity-line" id="donationIdentity"></p>
+      <form id="donationForm" class="form">
+        <label>Gıda adı<input name="foodName" required maxlength="60" placeholder="Örn. Etli Pilav"></label>
+        <div class="form-row">
+          <label>Miktar
+            <span class="input-suffix"><input name="quantity" type="number" min="1" max="10000" required value="10"><span>porsiyon</span></span>
+          </label>
+          <label>Kategori<select name="category" class="category-select"></select></label>
+        </div>
+        <div class="form-row">
+          <label>Saklama koşulu
+            <select name="storage">
+              <option value="Normal">Normal</option>
+              <option value="Soğuk">Soğuk (buzdolabı gerekir)</option>
+            </select>
+          </label>
+          <label>Son güvenli tüketim zamanı<input name="deadline" type="datetime-local" required></label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" data-close>İptal</button>
+          <button type="submit" class="btn btn-primary" id="donationSubmit"><span data-icon="check"></span>Bağışı Kaydet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Request dialog -->
+  <div class="modal-backdrop hidden" id="requestModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="requestModalTitle">
+      <div class="modal-head">
+        <h3 id="requestModalTitle">Gıda Talep Et</h3>
+        <button class="icon-btn" data-close aria-label="Kapat"><span data-icon="x"></span></button>
+      </div>
+      <div class="row-item request-food" id="requestFood"></div>
+      <form id="requestForm" class="form">
+        <input type="hidden" name="donationId">
+        <label>Kaç porsiyona ihtiyacınız var?<input name="quantity" type="number" min="1" required></label>
+        <p class="muted small" id="requestMax"></p>
+        <label class="check hidden" id="requestFridge"><input type="checkbox" name="hasRefrigeration"> Soğuk saklama imkânımız var (buzdolabı)</label>
+        <p class="muted small" id="requestWho"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" data-close>Vazgeç</button>
+          <button type="submit" class="btn btn-primary" id="requestSubmit"><span data-icon="check"></span>Talebi Gönder</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm dialog -->
+  <div class="modal-backdrop hidden" id="confirmModal">
+    <div class="modal modal-sm" role="alertdialog" aria-modal="true">
+      <div class="confirm-icon"><span data-icon="alert"></span></div>
+      <h3 id="confirmTitle">Emin misiniz?</h3>
+      <p class="muted" id="confirmText"></p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="confirmCancel">Vazgeç</button>
+        <button class="btn btn-danger" id="confirmOk">Onayla</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

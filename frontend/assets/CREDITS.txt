@@ -1,0 +1,13 @@
+Photo credits (Wikimedia Commons)
+
+hero.jpg
+  Source: https://commons.wikimedia.org/wiki/File:DFC_2197_A_colorful_assortment_of_fresh_fruits_and_vegetables_-_apples_mango_dragon_fruit_kiwis_limes_bananas_and_more_-_arranged_on_a_wooden_crate.jpg
+  Author: PattayaPatrol
+  License: CC BY-SA 4.0
+
+Food categories are shown with neutral colour tiles and line icons drawn in app.js,
+so no card shows a photo that does not match the donated food.
+
+replate-logo.svg
+  The official Replate logo supplied by the project owner. Only the empty margin
+  around the drawing was removed (viewBox); the drawing itself is unchanged.
